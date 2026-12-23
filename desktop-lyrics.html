@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XL 沐雪音乐 V2.81 桌面歌词</title>
+  <link rel="stylesheet" href="css/desktop-lyrics.css">
+</head>
+<body>
+  <!-- V2.53 桌面歌词独立窗口：透明背景 + 置顶显示，默认文字颜色为主题色；支持透明度、调色板与 3 秒自动隐藏设置栏 -->
+  <div id="dlRoot" class="dl-root controls-visible">
+    <div id="dlToolbar" class="dl-toolbar">
+      <div class="dl-brand"><span class="dl-brand-dot"></span><span id="dlBrandText">桌面歌词</span></div>
+      <div class="dl-actions">
+        <button id="dlSizeDown" class="dl-btn dl-text-btn" type="button" title="缩小文字" aria-label="缩小文字">A−</button>
+        <span id="dlSizeVal" class="dl-size-val" title="当前字号">30</span>
+        <button id="dlSizeUp" class="dl-btn dl-text-btn" type="button" title="放大文字" aria-label="放大文字">A+</button>
+        <button id="dlOpacityBtn" class="dl-btn dl-opacity-btn" type="button" title="歌词透明度" aria-label="歌词透明度" aria-haspopup="dialog" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <path d="M12 3.4c3.6 4.2 6 6.9 6 10.3a6 6 0 0 1-12 0c0-3.4 2.4-6.1 6-10.3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M9.5 14.2a2.7 2.7 0 0 0 2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.82"/>
+          </svg>
+        </button>
+        <button id="dlColorBtn" class="dl-btn dl-color-btn" type="button" title="文字颜色" aria-label="文字颜色" aria-haspopup="menu" aria-expanded="false">
+          <span id="dlColorDot" class="dl-color-dot"></span>
+        </button>
+        <button id="dlLockBtn" class="dl-btn dl-lock-btn" type="button" title="锁定位置" aria-label="锁定位置" aria-pressed="false">
+          <svg class="dl-ico ico-lock-open" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <rect x="5" y="11" width="14" height="10" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M8 11V8a4 4 0 0 1 7.4-2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="16" r="1.4" fill="currentColor"/>
+          </svg>
+          <svg class="dl-ico ico-lock-closed" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <rect x="5" y="11" width="14" height="10" rx="2.4" fill="currentColor"/>
+            <path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="16" r="1.4" fill="#1c2436"/>
+          </svg>
+        </button>
+        <button id="dlCloseBtn" class="dl-btn dl-close-btn" type="button" title="关闭桌面歌词" aria-label="关闭桌面歌词">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <!-- 歌词透明度面板：点击水滴按钮展开 -->
+      <div id="dlOpacityPanel" class="dl-popover dl-opacity-panel hidden" role="dialog" aria-label="歌词透明度">
+        <span class="dl-popover-label">透明度</span>
+        <input id="dlOpacityRange" class="dl-opacity-range" type="range" min="20" max="100" step="5" value="100" aria-label="歌词透明度">
+        <span id="dlOpacityVal" class="dl-opacity-val" title="当前透明度">100%</span>
+      </div>
+      <!-- 文字颜色面板：6 个预设色 + 调色板（自定义颜色），由脚本生成 -->
+      <div id="dlPalette" class="dl-popover dl-palette hidden" role="menu" aria-label="文字颜色"></div>
+    </div>
+    <div class="dl-stage">
+      <!-- 歌词中心感应区：鼠标移入时显示设置栏，移出 3 秒后自动隐藏；该区域设为 no-drag 以便可靠接收鼠标事件 -->
+      <div id="dlCenterZone" class="dl-center-zone">
+        <div id="dlLyricMain" class="dl-lyric-main placeholder">桌面歌词</div>
+        <div id="dlLyricSub" class="dl-lyric-sub">播放歌曲后在这里显示歌词</div>
+      </div>
+    </div>
+  </div>
+  <script src="js/desktop-lyrics.js"></script>
+</body>
+</html>
