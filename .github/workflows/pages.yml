@@ -6,16 +6,15 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
+    if: github.event_name == 'workflow_dispatch' || github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -23,27 +22,21 @@ jobs:
       - name: Download static shell from tunnel
         run: |
           set -e
-          mkdir -p site
+          rm -rf site && mkdir -p site
           curl -fL --retry 3 --max-time 180 "https://525xhvqo-8790.devbridge-s2.hwtunnel.com/shell.tar.gz" -o shell.tar.gz
           tar -xzf shell.tar.gz -C site
           test -f site/index.html
           test -f site/js/app.js
-          ls -la site | head -20
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-  deploy:
-    needs: build
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Commit static shell to branch
+        run: |
+          set -e
+          cp -a site/. ./
+          rm -f shell.tar.gz
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; else
+            git commit -m "Deploy XL Music Shell V2.85 [skip ci]"
+            git pull --rebase origin main
+            git push origin main
+          fi
