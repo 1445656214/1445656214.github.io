@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eaf2ff">
+  <meta name="xl-api-base" content="https://525xhvqo-8790.devbridge-s2.hwtunnel.com">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="XL 沐雪音乐">
+  <meta name="format-detection" content="telephone=no">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: http: data: blob:; media-src 'self' blob: data: https: http:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https: http: blob:; worker-src 'self'; manifest-src 'self'">
+  <title>XL 沐雪音乐 V2.85</title>
+  <script src="js/api-base.js"></script>
+  <script src="js/low-end.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/pwa/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+<div id="app">
+  <!-- V2.2 液体玻璃菜单折射滤镜：SVG feDisplacementMap 仅由用户菜单外壳引用 -->
+  <svg class="svg-filter-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="liquidMenuRefract" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="11" result="noise"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="10" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+      </filter>
+    </defs>
+  </svg>
+  <!-- 顶部玻璃标题栏（可拖动） -->
+  <header class="titlebar glass">
+    <div class="brand" title="XL 沐雪音乐">
+      <span class="brand-logo" id="brandLogo"><img src="assets/logo.png" alt="XL 沐雪音乐"></span>
+      <span class="brand-name">XL 沐雪音乐</span>
+      <span class="brand-ver">V2.85</span>
+    </div>
+    <div class="titlebar-search">
+      <span class="search-ico" id="titleSearchIcon"></span>
+      <input id="globalSearch" type="text" maxlength="60" autocomplete="off" placeholder="搜索歌曲、歌手或专辑">
+      <button id="globalSearchBtn" class="search-go">搜索</button>
+    </div>
+    <div class="titlebar-right">
+      <!-- V2.2 顶部标题栏不再显示音质选项，音质调节统一放到播放条 #pbQuality -->
+      <!-- V2.66 在线授权状态胶囊：试用倒计时 / 会员到期 / 试听模式，点击打开会员中心 -->
+      <button id="licenseBadge" class="license-badge hidden" type="button" title="点击打开会员中心" aria-label="授权状态"></button>
+      <button id="userBtn" class="user-btn" title="账号" aria-haspopup="menu" aria-expanded="false" aria-controls="userMenu"></button>
+      <div class="win-controls">
+        <button id="winMin" class="win-btn" title="最小化"></button>
+        <button id="winMax" class="win-btn" title="最大化"></button>
+        <button id="winClose" class="win-btn win-close" title="关闭"></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="body">
+    <!-- 左侧玻璃导航（当前菜单水滴放大高亮，切换菜单时水滴滑行回弹） -->
+    <aside class="sidebar glass">
+      <nav id="nav" class="nav"></nav>
+    </aside>
+
+    <!-- 主区域 -->
+    <main class="main glass">
+      <section id="content" class="content" tabindex="-1"></section>
+
+      <!-- 底部玻璃播放条 -->
+      <footer id="playbar" class="playbar">
+        <!-- V2.2 歌曲封面/歌名/歌手区域：点击打开歌词播放页（不再使用独立的歌词按钮） -->
+        <div id="pbLeft" class="pb-left" title="点击打开歌词播放页">
+          <div id="pbCover" class="cover pb-cover"></div>
+          <div class="pb-meta">
+            <div class="pb-title-row">
+              <div id="pbTitle" class="pb-title">未在播放</div>
+              <span id="pbQualityTag" class="quality-tag pb-quality-tag" hidden></span>
+              <!-- V2.66 试听模式提示：当前每首最多试听 30 秒 -->
+              <span id="pbLimitTag" class="preview-limit-tag" hidden>试听 30 秒</span>
+            </div>
+            <div id="pbArtist" class="pb-artist">选择一首歌曲开始吧</div>
+          </div>
+          <button id="pbLike" class="icon-btn pb-like" title="喜欢"></button>
+        </div>
+        <div class="pb-center">
+          <div class="pb-controls-wrap">
+            <div class="pb-controls">
+              <button id="pbMode" class="icon-btn" title="播放模式"></button>
+              <button id="pbPrev" class="icon-btn" title="上一首"></button>
+              <button id="pbPlay" class="play-btn" title="播放/暂停"></button>
+              <button id="pbNext" class="icon-btn" title="下一首"></button>
+              <!-- V2.2 底部播放条音质入口 -->
+              <button id="pbQuality" class="quality-btn pb-quality" type="button" title="播放音质" aria-haspopup="menu" aria-expanded="false" aria-controls="qualityMenu">
+                <span class="quality-ico">HQ</span><span id="pbQualityText">Hifi</span><span id="pbQualityChev" class="quality-chev"></span>
+              </button>
+            </div>
+            <!-- V2.53 桌面歌词入口：与上行控件容器右对齐，位于总时间正上方 -->
+            <button id="desktopLyricBtn" class="desktop-lyric-entry" type="button" title="显示桌面歌词" aria-pressed="false">桌面歌词</button>
+            <!-- V2.53 当前播放歌曲实际音质提示（所选档位不可用时显示已降级到的级别，正常时隐藏） -->
+            <span id="pbQualityActual" class="pb-quality-actual" role="status" aria-live="polite" hidden></span>
+          </div>
+          <div id="pbProgress" class="pb-progress">
+            <span id="pbLoading" class="pb-loading" title="正在加载" aria-hidden="true"></span>
+            <span id="pbCur" class="time">00:00</span>
+            <div id="pbBar" class="progress"><div id="pbFill" class="progress-fill"></div><div id="pbKnob" class="progress-knob"></div></div>
+            <span id="pbDur" class="time">00:00</span>
+          </div>
+        </div>
+        <div class="pb-right">
+          <button id="pbDownload" class="icon-btn" title="下载到本地"></button>
+          <button id="pbQueue" class="icon-btn" title="播放列表"></button>
+          <button id="pbVolume" class="icon-btn" title="静音"></button>
+          <div id="pbVolBar" class="progress vol-progress"><div id="pbVolFill" class="progress-fill"></div></div>
+          <button id="pbExpand" class="icon-btn" title="打开播放页"></button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 全屏播放页（液体玻璃风格） -->
+  <div id="playPage" class="playpage hidden">
+    <div id="ppBg" class="pp-bg"></div>
+    <div class="pp-mask"></div>
+    <div class="pp-inner">
+      <div class="pp-top">
+        <div class="pp-top-spacer" aria-hidden="true"></div>
+        <div class="pp-top-title">正在播放</div>
+        <div class="pp-top-actions">
+          <button id="ppFullscreen" class="icon-btn pp-tool glass-mini" type="button" title="进入全屏" aria-label="进入全屏"></button>
+          <button id="ppClose" class="icon-btn pp-tool pp-close glass-mini" type="button" title="关闭播放页" aria-label="关闭播放页"></button>
+        </div>
+      </div>
+      <div class="pp-main">
+        <div class="pp-disc-wrap">
+          <div class="pp-glow"></div>
+          <div id="ppDisc" class="pp-disc">
+            <div id="ppCover" class="cover pp-cover"></div>
+            <div class="pp-disc-hole"></div>
+          </div>
+          <div class="pp-needle"></div>
+        </div>
+        <div id="ppLyrics" class="pp-lyrics"><div class="lyric-empty">暂无歌词</div></div>
+        <div class="pp-info">
+          <div id="ppTitle" class="pp-title"></div>
+          <div id="ppMeta" class="pp-meta"></div>
+          <div class="pp-actions">
+            <button id="ppLike" class="pill-btn"></button>
+            <button id="ppCollect" class="pill-btn"></button>
+          </div>
+        </div>
+      </div>
+      <div class="pp-bottom">
+        <div class="pp-progress-row">
+          <span id="ppLoading" class="pp-loading" title="正在加载" aria-hidden="true"></span>
+          <span id="ppCur" class="time">00:00</span>
+          <div id="ppBar" class="progress"><div id="ppFill" class="progress-fill"></div><div id="ppKnob" class="progress-knob"></div></div>
+          <span id="ppDur" class="time">00:00</span>
+        </div>
+        <div class="pp-controls">
+          <button id="ppMode" class="icon-btn" title="播放模式"></button>
+          <button id="ppPrev" class="icon-btn" title="上一首"></button>
+          <button id="ppPlay" class="play-btn pp-play" title="播放/暂停"></button>
+          <button id="ppNext" class="icon-btn" title="下一首"></button>
+          <button id="ppQueue" class="icon-btn" title="播放列表"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 播放队列抽屉 -->
+  <div id="queueDrawer" class="queue-drawer hidden glass-pop">
+    <div class="queue-head">
+      <div><div class="queue-title">当前播放</div><div id="queueCount" class="queue-count"></div></div>
+      <button id="queueClose" class="icon-btn" title="关闭"></button>
+    </div>
+    <div id="queueList" class="queue-list"></div>
+  </div>
+
+  <!-- 批量导入歌单顶部提示（由弹窗脚本控制显示/隐藏） -->
+  <div id="batchBanner" class="batch-banner hidden"><span class="batch-spinner"></span><span id="batchBannerText"></span></div>
+
+  <!-- V2.2 用户菜单：独立于标题栏之外，保证 backdrop-filter 能采样整页渐变与内容 -->
+  <div id="userMenu" class="popover liquid-menu" role="menu" aria-hidden="true"></div>
+  <!-- V2.2 播放音质液体玻璃菜单（标准 / 高品质 / Hifi，默认 Hifi） -->
+  <div id="qualityMenu" class="popover liquid-menu quality-menu" role="menu" aria-hidden="true"></div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root"></div>
+  <!-- V2.81 全界面飘雪画布：三维冰晶雪花 + 少量音乐符号，pointer-events:none 不阻挡任何操作 -->
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+</div>
+
+<script src="js/icons.js"></script>
+<script src="js/util.js"></script>
+<script src="js/qrcode.js"></script>
+<script src="js/web-bridge.js"></script>
+<script src="js/state.js"></script>
+<script src="js/profile-frames.js"></script>
+<script src="js/media-cache.js"></script>
+<script src="js/player.js"></script>
+<script src="js/views.js"></script>
+<script src="js/legal-docs.js"></script>
+<script src="js/modals.js"></script>
+<script src="js/ringtone.js"></script>
+<script src="js/player-ui.js"></script>
+<script src="js/desktop-lyric.js"></script>
+<script src="js/snow-effect.js"></script>
+<script src="js/app.js"></script>
+<script src="js/mobile-shell.js"></script>
+<script src="js/notice.js"></script>
+</body>
+</html>

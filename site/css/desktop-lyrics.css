@@ -1,0 +1,291 @@
+/**
+ * XL 沐雪音乐 V2.74
+ * 文件：renderer/css/desktop-lyrics.css
+ * 功能：独立桌面歌词窗口样式。透明底、置顶悬浮、文字描边阴影保证任意桌面背景下清晰可读；
+ *       字号、文字颜色与透明度由 CSS 变量控制，默认主题色 #0a84ff、不透明度 100%。
+ *       V2.53：新增透明度面板、自定义调色板入口；设置栏默认 3 秒后自动隐藏，鼠标移到歌词中心显示。
+ */
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+}
+body {
+  font-family: "SF Pro Display", "SF Pro Text", "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+button { font-family: inherit; }
+button:focus-visible, input:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.72); outline-offset: 1px; }
+.hidden { display: none !important; }
+
+.dl-root {
+  --dl-color: #0a84ff;
+  --dl-size: 30px;
+  --dl-opacity: 1;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 6px 20px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  box-sizing: border-box;
+  /* 未锁定时窗口整体可拖动；歌词中心感应区、按钮与弹出面板单独设为 no-drag */
+  -webkit-app-region: drag;
+}
+.dl-root.locked { -webkit-app-region: no-drag; }
+
+/* 顶部控制条：深色磨砂玻璃，保证在浅色/深色桌面背景上都清晰 */
+.dl-toolbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 26px;
+  padding: 0 6px 0 10px;
+  border-radius: 13px;
+  background: rgba(26, 32, 46, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-app-region: drag;
+  transition: background 0.18s ease, opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: auto;
+}
+.dl-toolbar:hover { background: rgba(26, 32, 46, 0.76); }
+/* V2.53：未悬停歌词中心时，设置栏 3 秒后自动隐藏（保留占位，避免歌词上下跳动） */
+.dl-root.controls-hidden .dl-toolbar {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.96);
+  pointer-events: none;
+}
+.dl-brand {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.dl-brand-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dl-color);
+  box-shadow: 0 0 6px var(--dl-color);
+  transition: background 0.16s ease, box-shadow 0.16s ease;
+}
+.dl-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  -webkit-app-region: no-drag;
+}
+.dl-btn {
+  width: 24px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.92);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+  -webkit-app-region: no-drag;
+}
+.dl-btn:hover { background: rgba(255, 255, 255, 0.18); }
+.dl-btn:active { background: rgba(255, 255, 255, 0.26); }
+.dl-btn:disabled { opacity: 0.34; cursor: default; }
+.dl-btn:disabled:hover { background: transparent; }
+.dl-text-btn { width: 26px; font-size: 11px; font-weight: 800; line-height: 1; }
+.dl-size-val {
+  width: 20px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  font-variant-numeric: tabular-nums;
+}
+.dl-opacity-btn { width: 26px; }
+.dl-opacity-btn.active { background: rgba(255, 255, 255, 0.2); color: #fff; }
+.dl-color-btn { width: 27px; }
+.dl-color-btn.active { background: rgba(255, 255, 255, 0.2); }
+.dl-color-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--dl-color);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.75), 0 0 4px rgba(0, 0, 0, 0.25);
+  transition: background 0.16s ease;
+}
+.dl-ico { display: block; }
+.ico-lock-closed { display: none; }
+.dl-root.locked .ico-lock-open { display: none; }
+.dl-root.locked .ico-lock-closed { display: block; }
+.dl-lock-btn.active {
+  background: rgba(10, 132, 255, 0.52);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+.dl-close-btn:hover { background: rgba(255, 59, 48, 0.88); }
+
+/* 通用弹出面板：横向显示在工具栏右侧，避免遮挡歌词文字 */
+.dl-popover {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 6px);
+  right: auto;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 7px;
+  border-radius: 12px;
+  background: rgba(26, 32, 46, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-app-region: no-drag;
+}
+
+/* V2.53 透明度面板 */
+.dl-opacity-panel { gap: 7px; padding: 5px 9px; }
+.dl-popover-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.76);
+  white-space: nowrap;
+}
+.dl-opacity-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 96px;
+  height: 4px;
+  margin: 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.28));
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+.dl-opacity-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--dl-color);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+.dl-opacity-val {
+  min-width: 34px;
+  text-align: right;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 颜色面板：6 个预设色 + 调色板自定义颜色 */
+.dl-swatch {
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  -webkit-app-region: no-drag;
+  flex-shrink: 0;
+}
+.dl-swatch:hover { transform: scale(1.12); }
+.dl-swatch.active {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+.dl-swatch-custom {
+  overflow: hidden;
+  background: conic-gradient(from 0deg, #ff3b30, #ff9500, #ffcc00, #34c759, #00c7be, #0a84ff, #5e5ce6, #bf5af2, #ff2d55, #ff3b30);
+}
+.dl-custom-color {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  padding: 0;
+  border: none;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* 歌词舞台：垂直居中显示当前行与下一行/歌曲信息 */
+.dl-stage {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+/* 歌词中心感应区：宽度占窗口 82%，左右两侧保留拖动区域；no-drag 保证 hover 事件稳定触发 */
+.dl-center-zone {
+  width: min(760px, 82%);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 4px 18px;
+  box-sizing: border-box;
+  border-radius: 18px;
+  -webkit-app-region: no-drag;
+}
+.dl-lyric-main {
+  max-width: 100%;
+  font-size: var(--dl-size);
+  line-height: 1.18;
+  font-weight: 800;
+  color: var(--dl-color);
+  opacity: var(--dl-opacity, 1);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), 0 0 2px rgba(0, 0, 0, 0.72);
+  transition: font-size 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+}
+.dl-lyric-main.placeholder { opacity: calc(var(--dl-opacity, 1) * 0.8); }
+.dl-lyric-sub {
+  max-width: 92%;
+  font-size: clamp(12px, calc(var(--dl-size) * 0.42), 20px);
+  line-height: 1.25;
+  font-weight: 600;
+  /* 下一行 / 歌曲信息同样跟随用户选择的文字颜色与透明度，并用更低的不透明度区分主次 */
+  color: var(--dl-color);
+  opacity: calc(var(--dl-opacity, 1) * 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.6), 0 0 2px rgba(0, 0, 0, 0.75);
+  transition: font-size 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+}

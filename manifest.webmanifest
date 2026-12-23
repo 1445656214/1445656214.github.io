@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "XL 沐雪音乐 V2.85",
+  "short_name": "XL 沐雪音乐",
+  "description": "XL 沐雪音乐多端版：线上音乐与有声小说、歌单收藏、签到延试用与无损音质。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#eaf2ff",
+  "theme_color": "#eaf2ff",
+  "categories": ["music", "entertainment"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "/assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "搜索歌曲", "short_name": "搜索", "url": "/?action=search", "icons": [{ "src": "/assets/pwa/icon-192.png", "sizes": "192x192" }] },
+    { "name": "排行榜", "short_name": "排行榜", "url": "/?action=charts", "icons": [{ "src": "/assets/pwa/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
