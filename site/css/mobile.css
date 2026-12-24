@@ -370,3 +370,49 @@ body.car-mode .queue-drawer { bottom: 118px; width: 420px; }
 .xl-rt-native { margin: 12px 0 2px; padding: 12px; border-radius: 14px; background: rgba(16, 185, 129, 0.09); border: 1px solid rgba(16, 185, 129, 0.25); }
 .xl-rt-native-btn { width: 100%; height: 42px; border: none; border-radius: 13px; cursor: pointer; color: #fff; font-size: 14px; font-weight: 800; background: linear-gradient(135deg, #10b981, #0a9d8f); box-shadow: 0 6px 16px rgba(16, 150, 130, 0.26); }
 .xl-rt-native-tip { margin: 8px 2px 0; font-size: 12px; color: #1e6b5a; line-height: 1.6; }
+
+/* ================= V2.90 手机端榜单分类横向滑动提示 =================
+ * 手机屏宽度只放得下 4~5 个榜名，右侧还有 8 个榜名时在右边缘显示高亮“更多 ›”按钮和渐隐遮罩；
+ * 点“更多 ›”可平滑右滑，滑到右侧后左边出现“‹”返回按钮，全部看完后提示自动隐藏。 */
+@media (max-width: 900px) {
+  .chart-tabs-wrap { display: block; width: 100%; }
+  .chart-tabs::after { content: ""; flex: 0 0 46px; align-self: stretch; }
+  .chart-tabs-wrap::after {
+    content: ""; position: absolute; top: 1px; right: 0; bottom: 1px; width: 72px; z-index: 2;
+    pointer-events: none; border-radius: 0 12px 12px 0; opacity: 0; transition: opacity 0.2s ease;
+    background: linear-gradient(90deg, rgba(240, 247, 255, 0), rgba(238, 246, 255, 0.94) 62%, rgba(236, 244, 255, 0.99));
+  }
+  .chart-tabs-wrap.can-right::after { opacity: 1; }
+  .chart-tabs-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
+    align-items: center; justify-content: center; border: 1px solid rgba(255, 255, 255, 0.96);
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .chart-tabs-arrow[hidden] { display: none !important; }
+  .chart-tabs-arrow-right {
+    right: 0; height: 30px; padding: 0 8px 0 10px; gap: 1px; border-radius: 15px;
+    font-size: 12px; font-weight: 700; color: #075fd6; letter-spacing: 0.5px;
+    background: linear-gradient(145deg, #ffffff, #d6e9ff);
+    box-shadow: 0 4px 12px rgba(60, 110, 240, 0.28), inset 0 1px 0 #fff;
+  }
+  .chart-tabs-wrap.can-right .chart-tabs-arrow-right { display: flex; }
+  .chart-tabs-arrow-right span { display: inline-block; font-size: 18px; line-height: 1; margin-top: -1px; animation: xlChartTabNudge 1.3s ease-in-out infinite; }
+  .chart-tabs-arrow-left {
+    left: 0; width: 28px; height: 28px; padding: 0 0 2px; border-radius: 50%;
+    font-size: 20px; line-height: 1; color: #075fd6;
+    background: linear-gradient(145deg, #ffffff, #e0efff);
+    box-shadow: 0 4px 12px rgba(60, 110, 240, 0.24), inset 0 1px 0 #fff;
+  }
+  .chart-tabs-wrap.can-left .chart-tabs-arrow-left { display: flex; }
+  @keyframes xlChartTabNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(2px); } }
+}
+
+/* V2.90：向左返回箭头下方的渐隐遮罩，避免遮挡左侧榜名文字 */
+@media (max-width: 900px) {
+  .chart-tabs-wrap::before {
+    content: ""; position: absolute; top: 1px; left: 0; bottom: 1px; width: 46px; z-index: 2;
+    pointer-events: none; border-radius: 12px 0 0 12px; opacity: 0; transition: opacity 0.2s ease;
+    background: linear-gradient(270deg, rgba(240, 247, 255, 0), rgba(238, 246, 255, 0.94) 64%, rgba(236, 244, 255, 0.99));
+  }
+  .chart-tabs-wrap.can-left::before { opacity: 1; }
+}

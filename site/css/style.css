@@ -2377,3 +2377,7 @@ html.xl-low-end .snow-canvas { opacity: 0.9; }
 .spinner-sm {
   width: 15px; height: 15px; border-width: 2px; box-shadow: none; flex: 0 0 auto; display: inline-block;
 }
+
+/* ================= V2.90 榜单分类横向滑动提示（右侧还有隐藏榜名时显示“更多 ›”） ================= */
+.chart-tabs-wrap { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.chart-tabs-arrow { display: none; }
