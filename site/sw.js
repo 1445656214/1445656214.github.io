@@ -1,16 +1,17 @@
 /**
- * XL 沐雪音乐 V2.92（多端版）
+ * XL 沐雪音乐 V2.93（多端版）
  * 文件：public/sw.js
  * 功能：PWA Service Worker。
  *       1) 应用外壳静态资源（HTML/CSS/JS/图标）安装时预缓存，之后缓存优先（显著减少手机端重复下载、提升打开与切页速度）；
  *          版本升级时通过 CACHE_NAME 版本号自动清理旧缓存并拉取新资源；
  *       2) API、音频流、下载与铃声文件全部走网络，不做缓存（歌曲本地缓存由 js/media-cache.js 的 IndexedDB 2GB 缓存负责）。
+ *       V2.93：缓存名升级为 v293-shell-1，确保手机端立即拿到新的样式与脚本（修复登录按钮/焦点框/无声音/播放页）。
  */
-const CACHE_NAME = 'xl-muxue-v292-shell-1';
+const CACHE_NAME = 'xl-muxue-v293-shell-1';
 const SHELL_ASSETS = [
   '/', '/index.html', '/manifest.webmanifest',
   '/css/style.css', '/css/mobile.css',
-  '/js/api-base.js', '/js/api-base.js', '/js/api-base.js', '/js/api-base.js', '/js/low-end.js', '/js/icons.js', '/js/util.js', '/js/qrcode.js', '/js/web-bridge.js',
+  '/js/api-base.js', '/js/low-end.js', '/js/icons.js', '/js/util.js', '/js/qrcode.js', '/js/web-bridge.js',
   '/js/state.js', '/js/profile-frames.js', '/js/media-cache.js', '/js/player.js', '/js/views.js',
   '/js/legal-docs.js', '/js/modals.js', '/js/ringtone.js', '/js/player-ui.js',
   '/js/desktop-lyric.js', '/js/snow-effect.js', '/js/notice.js', '/js/app.js', '/js/mobile-shell.js',
