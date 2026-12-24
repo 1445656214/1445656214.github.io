@@ -2354,3 +2354,26 @@ html.xl-low-end .pp-bg {
 html.xl-low-end .pp-glow { filter: none !important; opacity: 0.55; background: radial-gradient(circle, rgba(130,190,255,0.34), rgba(170,130,255,0.16) 46%, transparent 70%); }
 html.xl-low-end .pp-disc { box-shadow: 0 12px 30px rgba(4,8,30,0.45), inset 0 0 0 1px rgba(255,255,255,0.22); }
 html.xl-low-end .snow-canvas { opacity: 0.9; }
+
+/* ===================== V2.91 榜单无限懒加载底栏 ===================== */
+.chart-footer {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  min-height: 54px; padding: 14px 8px 22px; color: var(--muted); font-size: 12.5px;
+}
+.chart-sentinel {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 32px; width: 100%; max-width: 520px; cursor: pointer; outline: none; border-radius: 12px;
+  transition: background 0.15s;
+}
+.chart-sentinel:hover, .chart-sentinel:focus-visible { background: rgba(10, 132, 255, 0.07); }
+.chart-sentinel[hidden], .chart-more-btn[hidden], .chart-end[hidden] { display: none !important; }
+.chart-sentinel .chart-hint { color: var(--muted); letter-spacing: 0.2px; }
+.chart-more-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 36px; padding: 0 18px; color: var(--accent-deep);
+}
+.chart-more-btn:disabled { opacity: 0.72; cursor: default; }
+.chart-end { color: var(--muted); padding: 4px 0; }
+.spinner-sm {
+  width: 15px; height: 15px; border-width: 2px; box-shadow: none; flex: 0 0 auto; display: inline-block;
+}
