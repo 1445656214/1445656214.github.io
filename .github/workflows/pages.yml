@@ -1,4 +1,4 @@
-name: Deploy XL Music Shell V2.94
+name: Deploy XL Music Shell V2.94 r2
 
 on:
   push:
