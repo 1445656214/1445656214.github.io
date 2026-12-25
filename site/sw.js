@@ -1,13 +1,13 @@
 /**
- * XL 沐雪音乐 V2.99（多端版）
+ * XL 沐雪音乐 V3.00（多端版）
  * 文件：public/sw.js
  * 功能：PWA Service Worker。
  *       1) 应用外壳静态资源（HTML/CSS/JS/图标）安装时预缓存，之后缓存优先（显著减少手机端重复下载、提升打开与切页速度）；
  *          版本升级时通过 CACHE_NAME 版本号自动清理旧缓存并拉取新资源；
  *       2) API、音频流、下载与铃声文件全部走网络，不做缓存（歌曲本地缓存由 js/media-cache.js 的 IndexedDB 2GB 缓存负责）。
- *       V2.95：缓存名升级为 v299-shell-2，确保手机端立即拿到新的样式与脚本（修复登录按钮/焦点框/无声音/播放页）。
+ *       V2.95：缓存名升级为 v300-shell-1，确保手机端立即拿到新的样式与脚本（修复登录按钮/焦点框/无声音/播放页）。
  */
-const CACHE_NAME = 'xl-muxue-v299-shell-2';
+const CACHE_NAME = 'xl-muxue-v300-shell-1';
 const SHELL_ASSETS = [
   '/', '/index.html', '/manifest.webmanifest',
   '/css/style.css', '/css/mobile.css',
