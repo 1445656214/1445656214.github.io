@@ -1,5 +1,5 @@
 /**
- * XL 沐雪音乐 V2.94（多端版）
+ * XL 沐雪音乐 V2.98（多端版）
  * 文件：public/css/mobile.css
  * 功能：手机（安卓/iOS）、iPad 平板与安卓车载横屏的响应式布局覆盖。
  *       不修改原版浅色 Liquid Glass 视觉与三维冰晶飘雪，只调整容器排布、触控热区与弹窗尺寸。
@@ -46,9 +46,10 @@ button:focus, button:active, button:focus-visible,
     -webkit-app-region: no-drag;
   }
   .brand { gap: 7px; flex: 1; min-width: 0; }
-  .brand-logo { width: 30px; height: 30px; border-radius: 9px; }
-  .brand-name { font-size: 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  .brand-ver { font-size: 10px; padding: 1px 6px; }
+  .brand-logo { width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0; }
+  .brand-name { font-size: 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* V2.98：手机端始终显示版本号，窄屏隐藏长标题但保留 logo + 版本号 */
+  .brand-ver { display: inline-flex; align-items: center; flex-shrink: 0; font-size: 10px; line-height: 16px; padding: 1px 6px; }
   /* V2.94：手机/车机顶部 IPv4/IPv6 胶囊，小尺寸但保持清晰可辨 */
   .net-badge { height: 20px; padding: 0 7px; font-size: 10px; }
   .titlebar-right { gap: 6px; flex-shrink: 0; }
@@ -254,9 +255,12 @@ button:focus, button:active, button:focus-visible,
 }
 
 /* ---------------- 超窄手机（<= 380px） ---------------- */
+/* V2.98：窄屏隐藏品牌长文字，保留 logo 与版本号，避免版本号被隐藏 */
+@media (max-width: 420px) {
+  .brand-name { display: none; }
+}
 @media (max-width: 380px) {
-  .brand-name { font-size: 14px; }
-  .brand-ver { display: none; }
+  .brand-ver { display: inline-flex; font-size: 10px; padding: 1px 6px; }
   .license-badge { max-width: 92px; font-size: 10px; }
   .content { padding: 12px 8px 18px; }
   .pb-controls { gap: 6px; }
