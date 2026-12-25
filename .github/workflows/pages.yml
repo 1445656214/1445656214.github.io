@@ -1,4 +1,4 @@
-name: Deploy XL Music Shell V2.86
+name: Deploy XL Music Shell V2.94
 
 on:
   push:
@@ -36,7 +36,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "no changes"; else
-            git commit -m "Deploy XL Music Shell V2.86 [skip ci]"
+            git commit -m "Deploy XL Music Shell V2.94 [skip ci]"
             git pull --rebase origin main
             git push origin main
           fi
