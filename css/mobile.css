@@ -1,9 +1,9 @@
 /**
- * XL 沐雪音乐 V2.93（多端版）
+ * XL 沐雪音乐 V2.94（多端版）
  * 文件：public/css/mobile.css
  * 功能：手机（安卓/iOS）、iPad 平板与安卓车载横屏的响应式布局覆盖。
  *       不修改原版浅色 Liquid Glass 视觉与三维冰晶飘雪，只调整容器排布、触控热区与弹窗尺寸。
- * V2.93 修复（安卓版 / 车机版）：
+ * V2.94 修复（安卓版 / 车机版）：
  *   1) 右上角「登录 / 注册」改为 36px 圆形图标按钮，隐藏文字（修复竖排五排、无背景、文字溢出挡住点击）；
  *   2) 移动端按钮统一清除点击后的橙色/红色焦点框（outline + tap highlight）；
  *   3) 播放/上一首/下一首/下载等图标按钮强制 flex 居中，修复图标偏心；
@@ -18,7 +18,7 @@
 /* ---------------- 通用：移动端基础 ---------------- */
 html, body { -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
 body { touch-action: manipulation; }
-/* V2.93：触控设备去掉系统/WebView 点击高亮与焦点框，避免播放按钮点击后残留红框 */
+/* V2.94：触控设备去掉系统/WebView 点击高亮与焦点框，避免播放按钮点击后残留红框 */
 button, .nav-item, .chart-tab, .song-row, .row-btn, .icon-btn, .play-btn, .user-btn, .pp-tool {
   -webkit-tap-highlight-color: transparent;
 }
@@ -47,11 +47,13 @@ button:focus, button:active, button:focus-visible,
   }
   .brand { gap: 7px; flex: 1; min-width: 0; }
   .brand-logo { width: 30px; height: 30px; border-radius: 9px; }
-  .brand-name { font-size: 15px; }
+  .brand-name { font-size: 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .brand-ver { font-size: 10px; padding: 1px 6px; }
+  /* V2.94：手机/车机顶部 IPv4/IPv6 胶囊，小尺寸但保持清晰可辨 */
+  .net-badge { height: 20px; padding: 0 7px; font-size: 10px; }
   .titlebar-right { gap: 6px; flex-shrink: 0; }
   .license-badge { max-width: 118px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; padding: 0 9px; height: 30px; }
-  /* V2.93：登录/头像按钮固定 36px 圆形，只显示图标或头像，背景清晰可见，点击热区不再被竖排文字遮挡 */
+  /* V2.94：登录/头像按钮固定 36px 圆形，只显示图标或头像，背景清晰可见，点击热区不再被竖排文字遮挡 */
   .user-btn {
     width: 36px; height: 36px; min-width: 36px; padding: 0; gap: 0;
     justify-content: center; align-items: center; border-radius: 50%;
@@ -193,7 +195,7 @@ button:focus, button:active, button:focus-visible,
   }
 
   /* 全屏播放页：单列（封面 → 歌词 → 信息 → 控制）
-     V2.93：手机端彻底满屏（去掉桌面版 inset:10px 与圆角边框），标题三栏对称，禁止横向溢出与滚动条挤动 */
+     V2.94：手机端彻底满屏（去掉桌面版 inset:10px 与圆角边框），标题三栏对称，禁止横向溢出与滚动条挤动 */
   .playpage {
     inset: 0; width: 100%; max-width: 100vw; height: 100%;
     border-radius: 0; border-left: 0; border-right: 0; border-top: 0; border-bottom: 0;
@@ -289,7 +291,7 @@ body.car-mode .brand-name { font-size: 22px; }
 body.car-mode .brand-ver { font-size: 13px; padding: 3px 10px; }
 body.car-mode .titlebar-search input { height: 46px; font-size: 19px; border-radius: 23px; }
 body.car-mode .search-go { height: 38px; top: 4px; padding: 0 22px; font-size: 17px; border-radius: 19px; }
-/* V2.93：车载模式用户按钮同样改为 46px 圆形图标/头像按钮，禁止文字竖排溢出 */
+/* V2.94：车载模式用户按钮同样改为 46px 圆形图标/头像按钮，禁止文字竖排溢出 */
 body.car-mode .user-btn {
   width: 46px; height: 46px; min-width: 46px; padding: 0; gap: 0;
   justify-content: center; align-items: center; border-radius: 50%;
@@ -302,7 +304,7 @@ body.car-mode .user-btn > span:not(.avatar), body.car-mode .user-btn .user-name 
 body.car-mode .user-btn > .avatar ~ .ico { display: none; }
 body.car-mode .user-btn > .avatar { width: 36px; height: 36px; }
 body.car-mode .user-btn > svg { width: 22px; height: 22px; }
-/* V2.93：车载模式全屏播放页同样贴边满屏，标题对称、位置固定 */
+/* V2.94：车载模式全屏播放页同样贴边满屏，标题对称、位置固定 */
 body.car-mode .playpage { inset: 0; border-radius: 0; border-left: 0; border-right: 0; }
 body.car-mode .pp-inner { padding-top: calc(16px + env(safe-area-inset-top, 0px)); padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
 body.car-mode .pp-top { grid-template-columns: 1fr auto 1fr; }

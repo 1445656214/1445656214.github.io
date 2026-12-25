@@ -1,5 +1,5 @@
 /* ============================================================
- * XL 沐雪音乐 V2.93
+ * XL 沐雪音乐 V2.94
  * 文件：renderer/css/style.css
  * 风格：Apple Liquid Glass 玻璃界面（浅色通透、液体水滴高亮、磨砂玻璃层）
  * 说明：V2.2 用户下拉菜单升级为 Apple Liquid Glass 四层结构（20px 模糊底、边缘高光与 SVG 折射、
@@ -8,7 +8,7 @@
  *       V2.2 新增已加入收藏状态样式：歌曲行、收藏歌单弹窗、批量导入结果与播放页统一使用绿色框 +「已加入收藏」。
  *       V2.58 推荐页排行榜分类菜单样式与左侧主导航统一（图标 + 文字、42px 高、15px 圆角、玻璃胶囊选中高亮）。
  *       V2.74 分页条改为上下两行 + 页码区横向滚动/拖动 + 左右移动按键，并新增「继续上次播放」按钮样式。
- *       V2.93 修复移动端按钮焦点残框与图标偏心：所有按钮统一清除 focus outline / tap highlight，
+ *       V2.94 修复移动端按钮焦点残框与图标偏心：所有按钮统一清除 focus outline / tap highlight，
  *       icon-btn / play-btn 改为 flex 居中（兼容旧版 Android WebView）；标题栏用户按钮禁止文字换行溢出。
  * ============================================================ */
 
@@ -43,7 +43,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
-/* V2.93：所有按钮（含触控点击后的 :focus 与 Android WebView 默认 focus ring）一律不显示焦点框 */
+/* V2.94：所有按钮（含触控点击后的 :focus 与 Android WebView 默认 focus ring）一律不显示焦点框 */
 button:focus, button:active, button:focus-visible,
 .icon-btn:focus, .icon-btn:focus-visible, .play-btn:focus, .play-btn:focus-visible,
 .row-btn:focus, .row-btn:focus-visible, .nav-item:focus, .chart-tab:focus,
@@ -151,6 +151,17 @@ input, textarea { user-select: text; }
   border: 1px solid rgba(255, 255, 255, 0.95); white-space: nowrap;
   box-shadow: 0 2px 8px rgba(10, 132, 255, 0.16), inset 0 1px 0 #fff;
 }
+/* V2.94：顶部 IPv4 / IPv6 连接方式胶囊（IPv4 绿色、IPv6 蓝色） */
+.net-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 22px; padding: 0 8px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: .2px; color: #fff; white-space: nowrap;
+  -webkit-app-region: no-drag; flex-shrink: 0;
+  box-shadow: 0 2px 7px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.net-badge.ipv4 { background: linear-gradient(135deg, #16a34a, #22c55e); border: 1px solid rgba(21, 128, 61, 0.85); }
+.net-badge.ipv6 { background: linear-gradient(135deg, #2563eb, #3b82f6); border: 1px solid rgba(29, 78, 216, 0.85); }
+.net-badge[hidden] { display: none !important; }
 .titlebar-search {
   position: relative;
   flex: 1;
@@ -207,7 +218,7 @@ input, textarea { user-select: text; }
   color: var(--text-soft); display: flex; align-items: center; gap: 7px;
   cursor: pointer; font-size: 13px; transition: all 0.18s ease; max-width: 190px;
   box-shadow: 0 3px 10px rgba(70, 90, 150, 0.08), inset 0 1px 0 #fff;
-  /* V2.93：禁止内部文字换行/溢出，避免窄宽度下「登录 / 注册」竖排并挡住点击热区 */
+  /* V2.94：禁止内部文字换行/溢出，避免窄宽度下「登录 / 注册」竖排并挡住点击热区 */
   white-space: nowrap; overflow: hidden; flex-shrink: 0;
 }
 .user-btn > svg, .user-btn > .avatar { flex-shrink: 0; }
@@ -516,7 +527,7 @@ input, textarea { user-select: text; }
 .pp-lyrics::-webkit-scrollbar { width: 0; }
 
 /* ---------------- 通用按钮 ---------------- */
-/* V2.93：改为 flex 居中（旧版 Android WebView 对 grid place-items 支持不一致，会导致图标偏左） */
+/* V2.94：改为 flex 居中（旧版 Android WebView 对 grid place-items 支持不一致，会导致图标偏左） */
 .icon-btn {
   width: 34px; height: 34px; border: none; border-radius: 50%; background: transparent;
   color: #4b5368; display: inline-flex; align-items: center; justify-content: center; line-height: 1;
@@ -863,7 +874,7 @@ input, textarea { user-select: text; }
 .pb-center { display: flex; flex-direction: column; align-items: center; gap: 20px; min-width: 0; width: 100%; }
 .pb-controls-wrap { position: relative; display: flex; justify-content: center; }
 .pb-controls { display: flex; align-items: center; gap: 12px; }
-/* V2.93：flex 居中，播放三角在圆形按钮内水平/垂直严格居中 */
+/* V2.94：flex 居中，播放三角在圆形按钮内水平/垂直严格居中 */
 .play-btn {
   width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.55);
   background: linear-gradient(140deg, #0a84ff, #6a5cff); color: #fff;
