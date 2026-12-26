@@ -1,5 +1,5 @@
 /* ============================================================
- * XL 沐雪音乐 V3.01
+ * XL 沐雪音乐 V3.02
  * 文件：renderer/css/style.css
  * 风格：Apple Liquid Glass 玻璃界面（浅色通透、液体水滴高亮、磨砂玻璃层）
  * 说明：V2.2 用户下拉菜单升级为 Apple Liquid Glass 四层结构（20px 模糊底、边缘高光与 SVG 折射、
@@ -772,6 +772,9 @@ input, textarea { user-select: text; }
 .row-btn:hover { opacity: 1; }
 .row-btn.liked { opacity: 1; color: #ff3b6b; }
 .row-btn.liked .ico { fill: currentColor; }
+.row-btn.row-dislike:hover { color: #64748b; background: rgba(100, 116, 139, 0.10); }
+.row-btn.row-dislike.disliked { opacity: 1; color: #7c3aed; background: rgba(124, 58, 237, 0.10); }
+.row-btn.row-dislike.disliked .ico { fill: currentColor; }
 /* V2.53：已加入收藏的歌曲行按钮——金色实心星星，不显示文字 */
 .row-btn.collected {
   opacity: 1; color: #f0a500;
