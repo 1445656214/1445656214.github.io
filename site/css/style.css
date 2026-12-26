@@ -1,5 +1,5 @@
 /* ============================================================
- * XL 沐雪音乐 V2.94
+ * XL 沐雪音乐 V3.01
  * 文件：renderer/css/style.css
  * 风格：Apple Liquid Glass 玻璃界面（浅色通透、液体水滴高亮、磨砂玻璃层）
  * 说明：V2.2 用户下拉菜单升级为 Apple Liquid Glass 四层结构（20px 模糊底、边缘高光与 SVG 折射、
@@ -162,7 +162,7 @@ input, textarea { user-select: text; }
 }
 .net-badge.ipv4 { background: linear-gradient(135deg, #16a34a, #22c55e); border: 1px solid rgba(21, 128, 61, 0.85); }
 .net-badge.ipv6 { background: linear-gradient(135deg, #2563eb, #3b82f6); border: 1px solid rgba(29, 78, 216, 0.85); }
-/* V3.00：不走云服务器（本机/局域网/IPv4/IPv6 直连）时显示紫色「直连」 */
+/* V3.01：不走云服务器（本机/局域网/IPv4/IPv6 直连）时显示紫色「直连」 */
 .net-badge.direct { background: linear-gradient(135deg, #7c3aed, #a855f7); border: 1px solid rgba(109, 40, 217, 0.85); }
 .net-badge[hidden] { display: none !important; }
 .titlebar-search {
@@ -1748,7 +1748,7 @@ input, textarea { user-select: text; }
   -webkit-app-region: no-drag;
 }
 .license-badge:hover { transform: translateY(-1px); filter: brightness(1.04); }
-.license-badge.sub { color: #0b6b45; background: linear-gradient(140deg, rgba(214, 250, 232, 0.96), rgba(186, 242, 214, 0.88)); border-color: rgba(18, 184, 134, 0.38); }
+.license-badge.sub { color: #0b6b45; background: transparent; border-color: transparent; box-shadow: none; }
 .license-badge.trial { color: #8a5300; background: linear-gradient(140deg, rgba(255, 244, 214, 0.97), rgba(255, 232, 184, 0.9)); border-color: rgba(217, 138, 0, 0.36); }
 .license-badge.preview { color: #3f4b68; background: linear-gradient(140deg, rgba(238, 243, 255, 0.97), rgba(222, 230, 249, 0.92)); border-color: rgba(92, 110, 170, 0.24); }
 .preview-limit-tag {
@@ -1761,7 +1761,7 @@ input, textarea { user-select: text; }
   background: rgba(238, 243, 255, 0.72); color: #3f4b68; border: 1px solid rgba(255, 255, 255, 0.9);
 }
 .pop-license > * { position: relative; z-index: 1; }
-.pop-license.sub { background: rgba(214, 250, 232, 0.78); color: #0b6b45; }
+.pop-license.sub { background: transparent; color: #0b6b45; }
 .pop-license.trial { background: rgba(255, 244, 214, 0.82); color: #8a5300; }
 .pop-license.preview { background: rgba(238, 243, 255, 0.82); color: #3f4b68; }
 
@@ -1859,7 +1859,7 @@ input, textarea { user-select: text; }
 .ms-status b { font-size: 13.5px; flex-shrink: 0; }
 .ms-status span { font-size: 12px; line-height: 1.55; color: #56617d; }
 .membership-modal .ms-status span { text-align: right; }
-.ms-status.sub { background: rgba(214, 250, 232, 0.8); border-color: rgba(18, 184, 134, 0.28); color: #0b6b45; }
+.ms-status.sub { background: transparent; border-color: transparent; color: #0b6b45; }
 .ms-status.trial { background: rgba(255, 244, 214, 0.86); border-color: rgba(217, 138, 0, 0.28); color: #8a5300; }
 .ms-status.preview { background: rgba(238, 243, 255, 0.86); }
 .ms-notice {
@@ -2427,3 +2427,21 @@ html.xl-low-end .snow-canvas { opacity: 0.9; }
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   box-shadow: 0 3px 8px rgba(60, 80, 160, 0.12); pointer-events: none;
 }
+
+/* ============================================================
+ * V3.01 知音榜（AI 个性化推荐）与喜欢页 AI 分析提示
+ * 浅色 SView 风格：白底浅灰 + 柔和蓝紫强调，不引入暗色块
+ * ============================================================ */
+.ai-likes-hint { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(135deg, rgba(238, 242, 255, 0.95), rgba(246, 247, 252, 0.95)); border: 1px solid rgba(91, 108, 255, 0.18); box-shadow: 0 4px 14px rgba(60, 80, 150, 0.06); }
+.ai-likes-icon { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; color: #5b6cff; background: rgba(255, 255, 255, 0.88); border: 1px solid rgba(91, 108, 255, 0.18); }
+.ai-likes-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ai-likes-text b { font-size: 13.5px; color: #28324e; }
+.ai-likes-text small { font-size: 12px; color: #6a7590; line-height: 1.45; }
+.ai-likes-btn { flex-shrink: 0; white-space: nowrap; }
+.ai-zhiyin-entry { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 14px; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(91, 108, 255, 0.2); background: linear-gradient(135deg, rgba(240, 243, 255, 0.96), rgba(250, 250, 255, 0.96)); box-shadow: 0 6px 18px rgba(70, 90, 170, 0.08); cursor: pointer; text-align: left; color: #28324e; transition: transform 0.16s ease, box-shadow 0.16s ease; }
+.ai-zhiyin-entry:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(70, 90, 170, 0.13); }
+.ai-zhiyin-entry-icon { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; color: #5b6cff; background: #ffffff; border: 1px solid rgba(91, 108, 255, 0.2); box-shadow: 0 3px 10px rgba(91, 108, 255, 0.12); }
+.ai-zhiyin-entry-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ai-zhiyin-entry-text b { font-size: 15px; font-weight: 800; color: #28324e; }
+.ai-zhiyin-entry-text small { font-size: 12px; color: #6a7590; line-height: 1.45; }
+.ai-zhiyin-entry-go { flex-shrink: 0; font-size: 12.5px; font-weight: 700; color: #5b6cff; white-space: nowrap; }

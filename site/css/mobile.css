@@ -48,7 +48,7 @@ button:focus, button:active, button:focus-visible,
   .brand { gap: 7px; flex: 1; min-width: 0; }
   .brand-logo { width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0; }
   .brand-name { font-size: 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  /* V3.00：窄屏换行占位符（默认不占空间；<=420px 时强制版本号/直连胶囊换到第二行，绝不覆盖音乐名称） */
+  /* V3.01：窄屏换行占位符（默认不占空间；<=420px 时强制版本号/直连胶囊换到第二行，绝不覆盖音乐名称） */
   .brand-break { display: none; }
   .brand-ver { display: inline-flex; align-items: center; flex-shrink: 0; font-size: 10px; line-height: 16px; padding: 1px 6px; }
   /* V2.94：手机/车机顶部 IPv4/IPv6 胶囊，小尺寸但保持清晰可辨 */
@@ -256,7 +256,7 @@ button:focus, button:active, button:focus-visible,
 }
 
 /* ---------------- 超窄手机（<= 380px） ---------------- */
-/* V3.00：窄屏始终显示「XL 沐雪音乐」名称；版本号与直连/IP 胶囊强制换到第二行，不再用隐藏名称换空间 */
+/* V3.01：窄屏始终显示「XL 沐雪音乐」名称；版本号与直连/IP 胶囊强制换到第二行，不再用隐藏名称换空间 */
 @media (max-width: 420px) {
   .brand {
     flex-wrap: wrap; row-gap: 3px; align-content: center;
@@ -513,4 +513,13 @@ body.car-mode .queue-drawer { bottom: 118px; width: 420px; }
     background: linear-gradient(270deg, rgba(240, 247, 255, 0), rgba(238, 246, 255, 0.94) 64%, rgba(236, 244, 255, 0.99));
   }
   .chart-tabs-wrap.can-left::before { opacity: 1; }
+}
+
+/* V3.01：手机端知音榜入口与喜欢页 AI 提示自适应 */
+@media (max-width: 640px) {
+  .ai-likes-hint { flex-wrap: wrap; gap: 10px; padding: 11px 12px; }
+  .ai-likes-btn { width: 100%; justify-content: center; }
+  .ai-zhiyin-entry { padding: 12px; gap: 10px; }
+  .ai-zhiyin-entry-icon { width: 38px; height: 38px; border-radius: 12px; }
+  .ai-zhiyin-entry-go { font-size: 12px; }
 }
