@@ -1,5 +1,5 @@
 /* ============================================================
- * XL 沐雪音乐 V3.07
+ * XL 沐雪音乐 V3.08
  * 文件：renderer/css/style.css
  * 风格：Apple Liquid Glass 玻璃界面（浅色通透、液体水滴高亮、磨砂玻璃层）
  * 说明：V2.2 用户下拉菜单升级为 Apple Liquid Glass 四层结构（20px 模糊底、边缘高光与 SVG 折射、
@@ -1698,6 +1698,9 @@ input, textarea { user-select: text; }
 
 /* 收藏页「收藏专辑」分区 */
 .collect-albums { margin-top: 20px; }
+/* V3.08：搜索结果专辑 / 作品集分区 */
+.search-albums { margin: 4px 0 18px; }
+.search-albums .album-grid { margin-bottom: 0; }
 .collect-section-title {
   display: flex; align-items: center; gap: 7px; margin: 0 2px 10px;
   font-size: 14px; font-weight: 800; color: var(--text-soft);
