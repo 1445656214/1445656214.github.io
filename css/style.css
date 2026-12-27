@@ -165,6 +165,22 @@ input, textarea { user-select: text; }
 /* V3.01：不走云服务器（本机/局域网/IPv4/IPv6 直连）时显示紫色「直连」 */
 .net-badge.direct { background: linear-gradient(135deg, #7c3aed, #a855f7); border: 1px solid rgba(109, 40, 217, 0.85); }
 .net-badge[hidden] { display: none !important; }
+/* V3.12：五种连接方式胶囊配色与登录弹窗地址列表 */
+.net-badge.conn-local { background: linear-gradient(135deg, #7c3aed, #a855f7); border: 1px solid rgba(109, 40, 217, 0.85); }
+.net-badge.conn-lan { background: linear-gradient(135deg, #16a34a, #22c55e); border: 1px solid rgba(21, 128, 61, 0.85); }
+.net-badge.conn-modem { background: linear-gradient(135deg, #2563eb, #3b82f6); border: 1px solid rgba(29, 78, 216, 0.85); }
+.net-badge.conn-static { background: linear-gradient(135deg, #0d9488, #14b8a6); border: 1px solid rgba(15, 118, 110, 0.85); }
+.net-badge.conn-tunnel { background: linear-gradient(135deg, #475569, #64748b); border: 1px solid rgba(51, 65, 85, 0.85); }
+.conn-mode-list { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 8px; padding: 7px 8px; border-radius: 10px; background: rgba(241, 245, 255, 0.85); border: 1px solid rgba(148, 163, 184, 0.32); max-height: 168px; overflow-y: auto; }
+.conn-mode-row { display: flex; align-items: center; gap: 6px; font-size: 11px; line-height: 1.45; color: #475569; padding: 2px 4px; border-radius: 6px; }
+.conn-mode-row.active { background: rgba(124, 58, 237, 0.10); color: #4c1d95; font-weight: 700; }
+.conn-mode-row.pending { opacity: 0.66; }
+.conn-dot { width: 7px; height: 7px; border-radius: 50%; background: #cbd5e1; flex-shrink: 0; }
+.conn-mode-row.active .conn-dot { background: #7c3aed; box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.18); }
+.conn-label { flex-shrink: 0; min-width: 42px; }
+.conn-url { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #64748b; font-family: Consolas, monospace; font-size: 10.5px; }
+.conn-cur { flex-shrink: 0; font-size: 10px; padding: 1px 6px; border-radius: 999px; background: #7c3aed; color: #fff; }
+.conn-mode-tip { font-size: 11px; color: #64748b; line-height: 1.5; }
 .titlebar-search {
   position: relative;
   flex: 1;
