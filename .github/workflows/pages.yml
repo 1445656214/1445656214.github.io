@@ -1,4 +1,4 @@
-name: Deploy XL Music Shell V2.94 r2
+name: Deploy XL Music Shell V3.07 r1
 
 on:
   push:
@@ -19,6 +19,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Download static shell from tunnel
         run: |
           set -e
@@ -27,16 +28,19 @@ jobs:
           tar -xzf shell.tar.gz -C site
           test -f site/index.html
           test -f site/js/app.js
+          touch site/.nojekyll
+
       - name: Commit static shell to branch
         run: |
           set -e
           cp -a site/. ./
+          touch .nojekyll
           rm -f shell.tar.gz
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "no changes"; else
-            git commit -m "Deploy XL Music Shell V2.94 [skip ci]"
+            git commit -m "Deploy XL Music Shell V3.07 [skip ci]"
             git pull --rebase origin main
             git push origin main
           fi
