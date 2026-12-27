@@ -1,5 +1,5 @@
 /* ============================================================
- * XL 沐雪音乐 V3.03
+ * XL 沐雪音乐 V3.07
  * 文件：renderer/css/style.css
  * 风格：Apple Liquid Glass 玻璃界面（浅色通透、液体水滴高亮、磨砂玻璃层）
  * 说明：V2.2 用户下拉菜单升级为 Apple Liquid Glass 四层结构（20px 模糊底、边缘高光与 SVG 折射、
@@ -1269,6 +1269,19 @@ input, textarea { user-select: text; }
 .import-textarea-batch { min-height: 188px; max-height: 38vh; }
 .import-line-count { font-size: 12px; color: var(--muted); }
 .import-line-count.over { color: var(--red); font-weight: 600; }
+/* V3.06：混合文本手动切段工具与预览 */
+.import-segment-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 8px 0 6px; }
+.import-segment-tools .ghost-btn { height: 30px; padding: 0 10px; font-size: 12px; }
+.import-segment-status { margin-left: auto; font-size: 12px; color: var(--muted); }
+.import-segment-preview { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-height: 120px; overflow-y: auto; padding: 8px; margin-bottom: 8px; border-radius: 12px; background: rgba(245, 247, 252, 0.85); border: 1px solid rgba(110, 130, 190, 0.16); }
+.import-segment-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 260px; padding: 5px 8px; border-radius: 10px; background: #fff; border: 1px solid rgba(110, 130, 190, 0.18); }
+.import-segment-no { flex-shrink: 0; width: 18px; height: 18px; border-radius: 6px; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; background: #6a5cff; }
+.import-segment-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--text); }
+.import-segment-badge { flex-shrink: 0; font-size: 11px; color: var(--muted); }
+.import-segment-badge.done { color: #068a72; }
+.import-segment-badge.loading { color: #0a84ff; }
+.import-segment-badge.error { color: var(--red); }
+.import-segment-sep { color: #9aa1b5; font-weight: 700; }
 /* V2.2：微信截屏识别文字提示卡片 */
 .import-ocr-tip {
   display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin-bottom: 12px;
@@ -2208,6 +2221,7 @@ button.pop-user:hover { background: rgba(255, 255, 255, 0.6); }
 
 /* ===================== V2.70：下载到本地 + 手机铃声裁剪 ===================== */
 /* 列表行 / 播放条下载按钮状态 */
+.row-btn.row-album:hover { color: #6a5cff; opacity: 1; background: rgba(106, 92, 255, 0.10); }
 .row-btn.row-download { color: #4b5368; }
 .row-btn.row-download:hover { color: var(--accent-deep); opacity: 1; background: rgba(10, 132, 255, 0.10); }
 .row-btn.row-download.downloaded { color: #0b8a5f; opacity: 1; background: rgba(18, 184, 134, 0.10); }
