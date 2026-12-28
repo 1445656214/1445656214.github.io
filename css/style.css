@@ -1,5 +1,5 @@
 /* ============================================================
- * XL 沐雪音乐 V3.21
+ * XL 沐雪音乐 V3.22
  * 文件：renderer/css/style.css
  * 风格：Apple Liquid Glass 玻璃界面（浅色通透、液体水滴高亮、磨砂玻璃层）
  * 说明：V2.2 用户下拉菜单升级为 Apple Liquid Glass 四层结构（20px 模糊底、边缘高光与 SVG 折射、
@@ -1663,7 +1663,7 @@ input, textarea { user-select: text; }
   .chart-pager-top { gap: 6px; }
   .chart-page-btn, .chart-page-nav { padding: 0 8px; }
 }
-/* V3.21：小说榜/相声榜/童话榜 合集名称筛选栏（浅色 Liquid Glass 风格） */
+/* V3.22：小说榜/相声榜/童话榜 合集名称筛选栏（浅色 Liquid Glass 风格） */
 .chart-filter {
   display: flex; align-items: center; gap: 8px; margin-bottom: 10px; padding: 8px 12px;
   border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.9);
@@ -1734,7 +1734,7 @@ input, textarea { user-select: text; }
 .album-star { flex-shrink: 0; }
 .album-star.collected { color: #e6a400; background: rgba(255, 210, 63, 0.16); }
 
-/* V3.21：合集卡片外直接播放按钮（小说榜/相声榜/童话榜合集列表） */
+/* V3.22：合集卡片外直接播放按钮（小说榜/相声榜/童话榜合集列表） */
 .album-play {
   flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%;
   display: inline-flex; align-items: center; justify-content: center;
@@ -1853,6 +1853,19 @@ input, textarea { user-select: text; }
 .auth-server-tip { margin-top: 6px; font-size: 11px; line-height: 1.5; color: var(--muted-2); }
 .auth-server-tip.ok { color: #0b8a5f; }
 .auth-server-tip.error { color: var(--red); }
+/* V3.22：登录弹窗自动连接状态（不再展示多网络链接和地址输入框） */
+.auth-auto-connect {
+  display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  margin-top: 10px; padding: 7px 10px; border-radius: 11px;
+  background: rgba(238, 244, 255, 0.78); border: 1px solid rgba(92, 110, 170, 0.14);
+  font-size: 11.5px; line-height: 1.5; color: #4a5674;
+}
+.auth-auto-connect .conn-dot { flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: #16a34a; }
+.auth-auto-connect .link-btn {
+  margin-left: auto; border: 0; background: transparent; color: #0a5adc;
+  font-size: 11.5px; font-weight: 600; cursor: pointer; padding: 2px 4px; font-family: inherit;
+}
+.auth-auto-connect .link-btn:disabled { opacity: 0.55; cursor: default; }
 
 /* V2.66 注册协议勾选与协议阅读/同意弹层 */
 .legal-agree-row { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 10px; font-size: 11.5px; line-height: 1.65; color: #4a5674; }
