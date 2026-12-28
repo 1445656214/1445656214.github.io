@@ -1,100 +1,219 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>XL 沐雪音乐 V3.20</title>
-<style>
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f5f7fa; color: #1f2d3d; font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif; }
-  .panel { width: min(520px, calc(100vw - 32px)); background: #fff; border: 1px solid #dfe6ee; border-radius: 12px; padding: 28px 26px; box-shadow: 0 6px 24px rgba(31, 45, 61, .08); }
-  .logo { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
-  .ver { color: #4b7bec; font-size: 13px; margin-bottom: 18px; }
-  .status { font-size: 14px; line-height: 1.8; color: #4a5a6a; min-height: 48px; }
-  .tip { font-size: 12px; color: #8896a6; margin-top: 12px; line-height: 1.7; }
-  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
-  a.btn { display: inline-block; padding: 9px 16px; border-radius: 8px; color: #fff; background: #4b7bec; text-decoration: none; font-size: 14px; }
-  a.btn.ghost { color: #33475b; background: #eef3f9; }
-  a.btn.hidden { display: none; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eaf2ff">
+  <meta name="xl-api-base" content="https://525xhvqo-8790.devbridge-s2.hwtunnel.com">
+  <!-- V3.20：局域网网页入口候选（构建时按服务器网卡 IPv4 自动生成，供静态壳断线时自动切回局域网） -->
+  <meta name="xl-lan-web-urls" content='["http://192.168.18.59:8790/","http://192.168.18.254:8790/"]'>
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="XL 沐雪音乐">
+  <meta name="format-detection" content="telephone=no">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: http: data: blob:; media-src 'self' blob: data: https: http:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https: http: blob:; worker-src 'self'; manifest-src 'self'">
+  <title>XL 沐雪音乐 V3.20</title>
+  <script src="js/api-base.js?v=320"></script>
+  <script src="js/low-end.js?v=320"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/pwa/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css?v=320">
+  <link rel="stylesheet" href="css/mobile.css?v=320">
 </head>
 <body>
-<div class="panel">
-  <div class="logo">XL 沐雪音乐</div>
-  <div class="ver">V3.20 · 网页入口（GitHub Pages 仅作前端跳转壳）</div>
-  <div class="status" id="status">正在检测最新的服务入口，请稍候…</div>
-  <div class="actions">
-    <a class="btn hidden" id="btnTunnel" href="https://525xhvqo-8790.devbridge-s2.hwtunnel.com/">进入隧道版</a>
-    <a class="btn ghost hidden" id="btnLan" href="http://192.168.18.59:8790/">进入局域网版</a>
-    <a class="btn ghost" href="javascript:location.reload()">重新检测</a>
+<div id="app">
+  <!-- V2.2 液体玻璃菜单折射滤镜：SVG feDisplacementMap 仅由用户菜单外壳引用 -->
+  <svg class="svg-filter-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="liquidMenuRefract" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="11" result="noise"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="10" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+      </filter>
+    </defs>
+  </svg>
+  <!-- 顶部玻璃标题栏（可拖动） -->
+  <header class="titlebar glass">
+    <div class="brand" title="XL 沐雪音乐">
+      <span class="brand-logo" id="brandLogo"><img src="assets/logo.png" alt="XL 沐雪音乐"></span>
+      <span class="brand-name">XL 沐雪音乐</span>
+      <span class="brand-break" aria-hidden="true"></span>
+      <span class="brand-ver">V3.20</span>
+      <!-- V3.11：顶部连接方式胶囊（本机/局域网直连显示紫色「本地」，公网入口显示 IPv4/IPv6） -->
+      <span id="netBadge" class="net-badge conn-local" hidden title="当前连接方式">本地网</span>
+    </div>
+    <div class="titlebar-search">
+      <span class="search-ico" id="titleSearchIcon"></span>
+      <input id="globalSearch" type="text" maxlength="60" autocomplete="off" placeholder="搜索歌名，或 歌名 空格 歌手名">
+      <button id="globalSearchBtn" class="search-go">搜索</button>
+    </div>
+    <div class="titlebar-right">
+      <!-- V2.2 顶部标题栏不再显示音质选项，音质调节统一放到播放条 #pbQuality -->
+      <!-- V2.66 在线授权状态胶囊：试用倒计时 / 会员到期 / 试听模式，点击打开会员中心 -->
+      <button id="licenseBadge" class="license-badge hidden" type="button" title="点击打开会员中心" aria-label="授权状态"></button>
+      <button id="userBtn" class="user-btn" title="账号" aria-haspopup="menu" aria-expanded="false" aria-controls="userMenu"></button>
+      <div class="win-controls">
+        <button id="winMin" class="win-btn" title="最小化"></button>
+        <button id="winMax" class="win-btn" title="最大化"></button>
+        <button id="winClose" class="win-btn win-close" title="关闭"></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="body">
+    <!-- 左侧玻璃导航（当前菜单水滴放大高亮，切换菜单时水滴滑行回弹） -->
+    <aside class="sidebar glass">
+      <nav id="nav" class="nav"></nav>
+    </aside>
+
+    <!-- 主区域 -->
+    <main class="main glass">
+      <section id="content" class="content" tabindex="-1"></section>
+
+      <!-- 底部玻璃播放条 -->
+      <footer id="playbar" class="playbar">
+        <!-- V2.2 歌曲封面/歌名/歌手区域：点击打开歌词播放页（不再使用独立的歌词按钮） -->
+        <div id="pbLeft" class="pb-left" title="点击打开歌词播放页">
+          <div id="pbCover" class="cover pb-cover"></div>
+          <div class="pb-meta">
+            <div class="pb-title-row">
+              <div id="pbTitle" class="pb-title">未在播放</div>
+              <span id="pbQualityTag" class="quality-tag pb-quality-tag" hidden></span>
+              <!-- V2.66 试听模式提示：当前每首最多试听 30 秒 -->
+              <span id="pbLimitTag" class="preview-limit-tag" hidden>试听 30 秒</span>
+            </div>
+            <div id="pbArtist" class="pb-artist">选择一首歌曲开始吧</div>
+          </div>
+          <button id="pbLike" class="icon-btn pb-like" title="喜欢"></button>
+        </div>
+        <div class="pb-center">
+          <div class="pb-controls-wrap">
+            <div class="pb-controls">
+              <button id="pbMode" class="icon-btn" title="播放模式"></button>
+              <button id="pbPrev" class="icon-btn" title="上一首"></button>
+              <button id="pbPlay" class="play-btn" title="播放/暂停"></button>
+              <button id="pbNext" class="icon-btn" title="下一首"></button>
+              <!-- V2.2 底部播放条音质入口 -->
+              <button id="pbQuality" class="quality-btn pb-quality" type="button" title="播放音质" aria-haspopup="menu" aria-expanded="false" aria-controls="qualityMenu">
+                <span class="quality-ico">HQ</span><span id="pbQualityText">Hifi</span><span id="pbQualityChev" class="quality-chev"></span>
+              </button>
+            </div>
+            <!-- V2.53 桌面歌词入口：与上行控件容器右对齐，位于总时间正上方 -->
+            <button id="desktopLyricBtn" class="desktop-lyric-entry" type="button" title="显示桌面歌词" aria-pressed="false">桌面歌词</button>
+            <!-- V2.53 当前播放歌曲实际音质提示（所选档位不可用时显示已降级到的级别，正常时隐藏） -->
+            <span id="pbQualityActual" class="pb-quality-actual" role="status" aria-live="polite" hidden></span>
+          </div>
+          <div id="pbProgress" class="pb-progress">
+            <span id="pbLoading" class="pb-loading" title="正在加载" aria-hidden="true"></span>
+            <span id="pbCur" class="time">00:00</span>
+            <div id="pbBar" class="progress"><div id="pbFill" class="progress-fill"></div><div id="pbKnob" class="progress-knob"></div></div>
+            <span id="pbDur" class="time">00:00</span>
+          </div>
+        </div>
+        <div class="pb-right">
+          <button id="pbDownload" class="icon-btn" title="下载到本地"></button>
+          <button id="pbQueue" class="icon-btn" title="播放列表"></button>
+          <button id="pbVolume" class="icon-btn" title="静音"></button>
+          <div id="pbVolBar" class="progress vol-progress"><div id="pbVolFill" class="progress-fill"></div></div>
+          <button id="pbExpand" class="icon-btn" title="打开播放页"></button>
+        </div>
+      </footer>
+    </main>
   </div>
-  <div class="tip">本页面只负责自动选择入口：同一局域网电脑会自动进入局域网地址（不跑外网）；外网设备自动进入隧道地址。进入后顶部会显示当前连接方式，并继续按「本地网 → 局域网 → 光猫网 → 静态壳 → 隧道」自动切换。</div>
+
+  <!-- 全屏播放页（液体玻璃风格） -->
+  <div id="playPage" class="playpage hidden">
+    <div id="ppBg" class="pp-bg"></div>
+    <div class="pp-mask"></div>
+    <div class="pp-inner">
+      <div class="pp-top">
+        <div class="pp-top-spacer" aria-hidden="true"></div>
+        <div class="pp-top-title">正在播放</div>
+        <div class="pp-top-actions">
+          <button id="ppFullscreen" class="icon-btn pp-tool glass-mini" type="button" title="进入全屏" aria-label="进入全屏"></button>
+          <button id="ppClose" class="icon-btn pp-tool pp-close glass-mini" type="button" title="关闭播放页" aria-label="关闭播放页"></button>
+        </div>
+      </div>
+      <div class="pp-main">
+        <div class="pp-disc-wrap">
+          <div class="pp-glow"></div>
+          <div id="ppDisc" class="pp-disc">
+            <div id="ppCover" class="cover pp-cover"></div>
+            <div class="pp-disc-hole"></div>
+          </div>
+          <div class="pp-needle"></div>
+        </div>
+        <div id="ppLyrics" class="pp-lyrics"><div class="lyric-empty">暂无歌词</div></div>
+        <div class="pp-info">
+          <div id="ppTitle" class="pp-title"></div>
+          <div id="ppMeta" class="pp-meta"></div>
+          <div class="pp-actions">
+            <button id="ppLike" class="pill-btn"></button>
+            <button id="ppCollect" class="pill-btn"></button>
+          </div>
+        </div>
+      </div>
+      <div class="pp-bottom">
+        <div class="pp-progress-row">
+          <span id="ppLoading" class="pp-loading" title="正在加载" aria-hidden="true"></span>
+          <span id="ppCur" class="time">00:00</span>
+          <div id="ppBar" class="progress"><div id="ppFill" class="progress-fill"></div><div id="ppKnob" class="progress-knob"></div></div>
+          <span id="ppDur" class="time">00:00</span>
+        </div>
+        <div class="pp-controls">
+          <button id="ppMode" class="icon-btn" title="播放模式"></button>
+          <button id="ppPrev" class="icon-btn" title="上一首"></button>
+          <button id="ppPlay" class="play-btn pp-play" title="播放/暂停"></button>
+          <button id="ppNext" class="icon-btn" title="下一首"></button>
+          <button id="ppQueue" class="icon-btn" title="播放列表"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 播放队列抽屉 -->
+  <div id="queueDrawer" class="queue-drawer hidden glass-pop">
+    <div class="queue-head">
+      <div><div class="queue-title">当前播放</div><div id="queueCount" class="queue-count"></div></div>
+      <button id="queueClose" class="icon-btn" title="关闭"></button>
+    </div>
+    <div id="queueList" class="queue-list"></div>
+  </div>
+
+  <!-- 批量导入歌单顶部提示（由弹窗脚本控制显示/隐藏） -->
+  <div id="batchBanner" class="batch-banner hidden"><span class="batch-spinner"></span><span id="batchBannerText"></span></div>
+
+  <!-- V2.2 用户菜单：独立于标题栏之外，保证 backdrop-filter 能采样整页渐变与内容 -->
+  <div id="userMenu" class="popover liquid-menu" role="menu" aria-hidden="true"></div>
+  <!-- V2.2 播放音质液体玻璃菜单（标准 / 高品质 / Hifi，默认 Hifi） -->
+  <div id="qualityMenu" class="popover liquid-menu quality-menu" role="menu" aria-hidden="true"></div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root"></div>
+  <!-- V2.81 全界面飘雪画布：三维冰晶雪花 + 少量音乐符号，pointer-events:none 不阻挡任何操作 -->
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
 </div>
-<script>
-(function () {
-  'use strict';
-  var VERSION = 'V3.20';
-  var TUNNEL = 'https://525xhvqo-8790.devbridge-s2.hwtunnel.com';
-  var LAN = 'http://192.168.18.59:8790/';
-  var statusEl = document.getElementById('status');
-  var btnTunnel = document.getElementById('btnTunnel');
-  var btnLan = document.getElementById('btnLan');
 
-  // 清理旧版静态壳留下的 Service Worker 与缓存，避免继续显示 V3.12 旧页面
-  try {
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(function (list) {
-        list.forEach(function (reg) { try { reg.unregister(); } catch (err) {} });
-      }).catch(function () {});
-    }
-    if (window.caches && caches.keys) {
-      caches.keys().then(function (keys) {
-        keys.forEach(function (key) {
-          if (String(key).indexOf('xl-muxue') >= 0) { try { caches.delete(key); } catch (err) {} }
-        });
-      }).catch(function () {});
-    }
-  } catch (err) { /* 忽略清理异常 */ }
-
-  function buildUrl(base, info) {
-    var url = base.replace(/\/+$/, '') + '/?from=' + VERSION;
-    if (info && info.publicIpv6Url) url += '&p6=' + encodeURIComponent(info.publicIpv6Url);
-    return url;
-  }
-
-  function showFallback(message) {
-    statusEl.textContent = message;
-    btnTunnel.classList.remove('hidden');
-    btnLan.classList.remove('hidden');
-  }
-
-  function probe() {
-    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
-    var timer = null;
-    if (ctrl) timer = setTimeout(function () { try { ctrl.abort(); } catch (err) {} }, 6000);
-    var url = TUNNEL + '/api/net-info?from=gh&t=' + Date.now();
-    fetch(url, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
-      .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
-      .then(function (info) {
-        if (timer) clearTimeout(timer);
-        if (info && info.sameLan && Array.isArray(info.lan) && info.lan[0] && info.port) {
-          statusEl.textContent = '检测到同一局域网，正在进入局域网网页版（不经过外网）…';
-          location.replace('http://' + info.lan[0] + ':' + info.port + '/?from=' + VERSION);
-          return;
-        }
-        statusEl.textContent = '已找到服务入口，正在进入网页版…';
-        location.replace(buildUrl(TUNNEL, info));
-      })
-      .catch(function () {
-        if (timer) clearTimeout(timer);
-        showFallback('暂时无法连接服务。请确认电脑上的「XL 沐雪音乐多端服务」和隧道已启动；同一局域网电脑也可以直接点击下方「进入局域网版」。');
-      });
-  }
-  btnTunnel.href = buildUrl(TUNNEL, null);
-  btnLan.href = LAN + '?from=' + VERSION;
-  probe();
-})();
-</script>
+<script src="js/icons.js?v=320"></script>
+<script src="js/util.js?v=320"></script>
+<script src="js/qrcode.js?v=320"></script>
+<script src="js/web-bridge.js?v=320"></script>
+<script src="js/state.js?v=320"></script>
+<script src="js/profile-frames.js?v=320"></script>
+<script src="js/media-cache.js?v=320"></script>
+<script src="js/player.js?v=320"></script>
+<script src="js/views.js?v=320"></script>
+<script src="js/legal-docs.js?v=320"></script>
+<script src="js/modals.js?v=320"></script>
+<script src="js/ringtone.js?v=320"></script>
+<script src="js/player-ui.js?v=320"></script>
+<script src="js/desktop-lyric.js?v=320"></script>
+<script src="js/snow-effect.js?v=320"></script>
+<script src="js/sys-notify.js?v=320"></script>
+<script src="js/app.js?v=320"></script>
+<script src="js/mobile-shell.js?v=320"></script>
+<script src="js/notice.js?v=320"></script>
 </body>
 </html>
+

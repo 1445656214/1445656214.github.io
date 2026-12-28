@@ -1,5 +1,5 @@
 /* ============================================================
- * XL 沐雪音乐 V3.08
+ * XL 沐雪音乐 V3.20
  * 文件：renderer/css/style.css
  * 风格：Apple Liquid Glass 玻璃界面（浅色通透、液体水滴高亮、磨砂玻璃层）
  * 说明：V2.2 用户下拉菜单升级为 Apple Liquid Glass 四层结构（20px 模糊底、边缘高光与 SVG 折射、
@@ -1663,6 +1663,28 @@ input, textarea { user-select: text; }
   .chart-pager-top { gap: 6px; }
   .chart-page-btn, .chart-page-nav { padding: 0 8px; }
 }
+/* V3.20：小说榜/相声榜/童话榜 合集名称筛选栏（浅色 Liquid Glass 风格） */
+.chart-filter {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 10px; padding: 8px 12px;
+  border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.48));
+  box-shadow: 0 6px 18px rgba(70, 100, 180, 0.08), inset 0 1px 0 #fff;
+}
+.chart-filter-ico { display: inline-flex; align-items: center; color: var(--muted); flex-shrink: 0; }
+.chart-filter-input {
+  flex: 1; min-width: 0; height: 32px; padding: 0 4px; border: none; outline: none;
+  background: transparent; color: var(--text); font-size: 13px; line-height: 32px;
+}
+.chart-filter-input::placeholder { color: var(--muted); }
+.chart-filter-clear { flex-shrink: 0; }
+.chart-filter-clear[hidden] { display: none !important; }
+.chart-filter-count { flex-shrink: 0; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.album-card.is-filtered-out { display: none !important; }
+.chart-filter-empty {
+  margin-top: 4px; padding: 20px 14px; text-align: center; font-size: 13px; color: var(--muted);
+  border-radius: 15px; border: 1px dashed rgba(120, 140, 180, 0.32); background: rgba(255, 255, 255, 0.5);
+}
+.chart-filter-empty[hidden] { display: none !important; }
 /* ================= V2.57 小说榜专辑与专辑详情页（浅色 Liquid Glass 风格） ================= */
 .album-grid {
   display: grid;
@@ -1711,6 +1733,16 @@ input, textarea { user-select: text; }
 }
 .album-star { flex-shrink: 0; }
 .album-star.collected { color: #e6a400; background: rgba(255, 210, 63, 0.16); }
+
+/* V3.20：合集卡片外直接播放按钮（小说榜/相声榜/童话榜合集列表） */
+.album-play {
+  flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0; border: none; cursor: pointer; color: #fff;
+  background: var(--accent); box-shadow: 0 4px 12px rgba(10, 132, 255, 0.28);
+}
+.album-play:hover { filter: brightness(1.08); }
+.album-play:active { transform: scale(0.96); }
 
 /* 收藏页「收藏专辑」分区 */
 .collect-albums { margin-top: 20px; }

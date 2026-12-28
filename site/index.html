@@ -5,20 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#eaf2ff">
   <meta name="xl-api-base" content="https://525xhvqo-8790.devbridge-s2.hwtunnel.com">
+  <!-- V3.20：局域网网页入口候选（构建时按服务器网卡 IPv4 自动生成，供静态壳断线时自动切回局域网） -->
+  <meta name="xl-lan-web-urls" content='["http://192.168.18.59:8790/","http://192.168.18.254:8790/"]'>
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="XL 沐雪音乐">
   <meta name="format-detection" content="telephone=no">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: http: data: blob:; media-src 'self' blob: data: https: http:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https: http: blob:; worker-src 'self'; manifest-src 'self'">
-  <title>XL 沐雪音乐 V3.12</title>
-  <script src="js/api-base.js?v=312"></script>
-  <script src="js/low-end.js?v=312"></script>
+  <title>XL 沐雪音乐 V3.20</title>
+  <script src="js/api-base.js?v=320"></script>
+  <script src="js/low-end.js?v=320"></script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/pwa/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/pwa/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/style.css?v=312">
-  <link rel="stylesheet" href="css/mobile.css?v=312">
+  <link rel="stylesheet" href="css/style.css?v=320">
+  <link rel="stylesheet" href="css/mobile.css?v=320">
 </head>
 <body>
 <div id="app">
@@ -37,7 +39,7 @@
       <span class="brand-logo" id="brandLogo"><img src="assets/logo.png" alt="XL 沐雪音乐"></span>
       <span class="brand-name">XL 沐雪音乐</span>
       <span class="brand-break" aria-hidden="true"></span>
-      <span class="brand-ver">V3.12</span>
+      <span class="brand-ver">V3.20</span>
       <!-- V3.11：顶部连接方式胶囊（本机/局域网直连显示紫色「本地」，公网入口显示 IPv4/IPv6） -->
       <span id="netBadge" class="net-badge conn-local" hidden title="当前连接方式">本地网</span>
     </div>
@@ -193,25 +195,25 @@
   <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
 </div>
 
-<script src="js/icons.js?v=312"></script>
-<script src="js/util.js?v=312"></script>
-<script src="js/qrcode.js?v=312"></script>
-<script src="js/web-bridge.js?v=312"></script>
-<script src="js/state.js?v=312"></script>
-<script src="js/profile-frames.js?v=312"></script>
-<script src="js/media-cache.js?v=312"></script>
-<script src="js/player.js?v=312"></script>
-<script src="js/views.js?v=312"></script>
-<script src="js/legal-docs.js?v=312"></script>
-<script src="js/modals.js?v=312"></script>
-<script src="js/ringtone.js?v=312"></script>
-<script src="js/player-ui.js?v=312"></script>
-<script src="js/desktop-lyric.js?v=312"></script>
-<script src="js/snow-effect.js?v=312"></script>
-<script src="js/sys-notify.js?v=312"></script>
-<script src="js/app.js?v=312"></script>
-<script src="js/mobile-shell.js?v=312"></script>
-<script src="js/notice.js?v=312"></script>
+<script src="js/icons.js?v=320"></script>
+<script src="js/util.js?v=320"></script>
+<script src="js/qrcode.js?v=320"></script>
+<script src="js/web-bridge.js?v=320"></script>
+<script src="js/state.js?v=320"></script>
+<script src="js/profile-frames.js?v=320"></script>
+<script src="js/media-cache.js?v=320"></script>
+<script src="js/player.js?v=320"></script>
+<script src="js/views.js?v=320"></script>
+<script src="js/legal-docs.js?v=320"></script>
+<script src="js/modals.js?v=320"></script>
+<script src="js/ringtone.js?v=320"></script>
+<script src="js/player-ui.js?v=320"></script>
+<script src="js/desktop-lyric.js?v=320"></script>
+<script src="js/snow-effect.js?v=320"></script>
+<script src="js/sys-notify.js?v=320"></script>
+<script src="js/app.js?v=320"></script>
+<script src="js/mobile-shell.js?v=320"></script>
+<script src="js/notice.js?v=320"></script>
 </body>
 </html>
 
