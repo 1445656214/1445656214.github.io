@@ -1,8 +1,8 @@
 # XL 沐雪音乐网页版静态壳
 
 <!-- XL_VERSION_START -->
-当前线上版本：**V3.28**  
-最近更新时间：2026-12-30 13:31:16（北京时间）  
+当前线上版本：**V3.29**  
+最近更新时间：2026-12-31 01:23:51（北京时间）  
 
 - 手动同步（始终可用）：在 GitHub 仓库 Actions 页打开 **Deploy XL Music Shell**，点击 **Run workflow**；
 - 自动同步开关：修改仓库根目录 `sync-config.json` 中的 `autoSync`（`true` 开启、`false` 关闭），控制 push 与每 15 分钟定时同步；关闭后仅保留手动同步；
