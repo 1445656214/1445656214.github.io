@@ -41,12 +41,12 @@ jobs:
           print('source_url=' + str(cfg.get('sourceUrl', '')).strip())
           PY
 
-      - name: Skip scheduled run when auto sync is off
-        if: github.event_name == 'schedule' && steps.cfg.outputs.auto_sync != 'true'
-        run: echo "自动同步已关闭（sync-config.json autoSync=false），跳过本次定时同步。"
+      - name: Skip automatic run when auto sync is off
+        if: github.event_name != 'workflow_dispatch' && steps.cfg.outputs.auto_sync != 'true'
+        run: echo "自动同步已关闭（sync-config.json autoSync=false），跳过本次自动同步；仍可在 Actions 页手动 Run workflow。"
 
       - name: Download static shell from tunnel
-        if: github.event_name != 'schedule' || steps.cfg.outputs.auto_sync == 'true'
+        if: github.event_name == 'workflow_dispatch' || steps.cfg.outputs.auto_sync == 'true'
         shell: bash
         env:
           SOURCE_URL: ${{ steps.cfg.outputs.source_url }}
@@ -62,7 +62,7 @@ jobs:
           touch site/.nojekyll
 
       - name: Publish static shell and update version
-        if: github.event_name != 'schedule' || steps.cfg.outputs.auto_sync == 'true'
+        if: github.event_name == 'workflow_dispatch' || steps.cfg.outputs.auto_sync == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -94,8 +94,8 @@ jobs:
               f"{start}\n"
               f"当前线上版本：**{version}**  \n"
               f"最近更新时间：{now}（北京时间）  \n\n"
-              f"- 手动同步：在 GitHub 仓库 Actions 页打开 **Deploy XL Music Shell**，点击 **Run workflow**；\n"
-              f"- 自动同步开关：修改仓库根目录 `sync-config.json` 中的 `autoSync`（`true` 开启、`false` 关闭），定时任务每 15 分钟检查一次；\n"
+              f"- 手动同步（始终可用）：在 GitHub 仓库 Actions 页打开 **Deploy XL Music Shell**，点击 **Run workflow**；\n"
+              f"- 自动同步开关：修改仓库根目录 `sync-config.json` 中的 `autoSync`（`true` 开启、`false` 关闭），控制 push 与每 15 分钟定时同步；关闭后仅保留手动同步；\n"
               f"- 当前版本也记录在根目录 `VERSION` 与 `version.json`。\n"
               f"{end}"
           )
@@ -108,7 +108,7 @@ jobs:
           PY
 
       - name: Commit and push if changed
-        if: github.event_name != 'schedule' || steps.cfg.outputs.auto_sync == 'true'
+        if: github.event_name == 'workflow_dispatch' || steps.cfg.outputs.auto_sync == 'true'
         shell: bash
         run: |
           set -euo pipefail
