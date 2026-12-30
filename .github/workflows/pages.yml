@@ -68,21 +68,27 @@ jobs:
           set -euo pipefail
           cp -a site/. ./
           touch .nojekyll
-          rm -f shell.tar.gz
+          rm -rf site shell.tar.gz
           python3 - <<'PY'
           import re, json, pathlib, datetime
 
-          html = pathlib.Path('site/index.html').read_text(encoding='utf-8', errors='ignore')
+          html = pathlib.Path('index.html').read_text(encoding='utf-8', errors='ignore')
           m = re.search(r'<title>\s*XL\s*沐雪音乐\s*(V\d+\.\d+)\s*</title>', html)
           version = m.group(1) if m else ''
           if not version:
               m2 = re.search(r'class="brand-ver"[^>]*>\s*(V\d+\.\d+)\s*<', html)
               version = m2.group(1) if m2 else ''
           if not version:
-              raise SystemExit('未能从 site/index.html 解析版本号')
+              raise SystemExit('未能从 index.html 解析版本号')
+
+          version_path = pathlib.Path('VERSION')
+          old_version = version_path.read_text(encoding='utf-8').strip() if version_path.exists() else ''
+          if old_version == version:
+              print('version unchanged: ' + version + '（不更新版本文件与更新时间）')
+              raise SystemExit(0)
 
           now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime('%Y-%m-%d %H:%M:%S')
-          pathlib.Path('VERSION').write_text(version + '\n', encoding='utf-8')
+          version_path.write_text(version + '\n', encoding='utf-8')
           meta = {'version': version, 'updatedAt': now, 'updatedAtZone': 'UTC+8', 'source': 'tunnel-shell', 'workflow': 'Deploy XL Music Shell'}
           pathlib.Path('version.json').write_text(json.dumps(meta, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
@@ -104,7 +110,7 @@ jobs:
           else:
               readme = readme.rstrip() + '\n\n' + block + '\n'
           readme_path.write_text(readme, encoding='utf-8')
-          print('version=' + version + ' updatedAt=' + now)
+          print('version updated: ' + old_version + ' -> ' + version + ' at ' + now)
           PY
 
       - name: Commit and push if changed
