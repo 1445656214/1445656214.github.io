@@ -1,7 +1,7 @@
 {
-  "version": "V3.24",
-  "updatedAt": "pending-sync",
+  "version": "V3.28",
+  "updatedAt": "2026-12-30 13:29:17",
   "updatedAtZone": "UTC+8",
-  "source": "existing-pages",
+  "source": "tunnel-shell",
   "workflow": "Deploy XL Music Shell"
 }

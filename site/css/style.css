@@ -1,5 +1,5 @@
 /* ============================================================
- * XL 沐雪音乐 V3.24
+ * XL 沐雪音乐 V3.28
  * 文件：renderer/css/style.css
  * 风格：Apple Liquid Glass 玻璃界面（浅色通透、液体水滴高亮、磨砂玻璃层）
  * 说明：V2.2 用户下拉菜单升级为 Apple Liquid Glass 四层结构（20px 模糊底、边缘高光与 SVG 折射、
@@ -1146,7 +1146,7 @@ input, textarea { user-select: text; }
   animation: popIn 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .modal-head {
-  position: sticky; top: -22px; z-index: 5; margin: -22px -22px 14px; padding: 20px 22px 12px;
+  position: sticky; top: -22px; z-index: 30; margin: -22px -22px 14px; padding: 20px 22px 12px; pointer-events: auto;
   display: flex; justify-content: space-between; align-items: center; gap: 10px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(255, 255, 255, 0.84));
   -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
@@ -1158,7 +1158,9 @@ input, textarea { user-select: text; }
 .modal-title .modal-logo { width: 26px; height: 26px; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: 0 3px 8px rgba(70, 100, 200, 0.28); }
 .modal-title .modal-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .modal-close {
-  width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+  width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+  position: relative; z-index: 3; cursor: pointer; touch-action: manipulation;
+  -webkit-app-region: no-drag; pointer-events: auto;
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(232, 238, 252, 0.85));
   border: 1px solid rgba(255, 255, 255, 0.98); color: #3a4258;
   box-shadow: 0 4px 12px rgba(60, 80, 150, 0.18), inset 0 1px 0 #fff;
@@ -2526,3 +2528,80 @@ html.xl-low-end .snow-canvas { opacity: 0.9; }
 .ai-zhiyin-entry-text b { font-size: 15px; font-weight: 800; color: #28324e; }
 .ai-zhiyin-entry-text small { font-size: 12px; color: #6a7590; line-height: 1.45; }
 .ai-zhiyin-entry-go { flex-shrink: 0; font-size: 12.5px; font-weight: 700; color: #5b6cff; white-space: nowrap; }
+/* ===================== V3.28 主界面「详情同款」皮肤 =====================
+ * 与歌单/专辑详情页保持同一套浅蓝 Liquid Glass 卡片语言：
+ * 浅蓝渐变底 + 白色玻璃卡片 + 细白描边 + 柔和蓝灰投影，由设置 → 界面皮肤切换。
+ */
+body.skin-detail .main {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(238, 245, 255, 0.60));
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow: 0 10px 28px rgba(70, 100, 180, 0.11), inset 0 1px 0 #fff;
+}
+body.skin-detail .sidebar,
+body.skin-detail .chart-side {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(232, 242, 255, 0.52)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.94) !important;
+  box-shadow: 0 10px 26px rgba(70, 100, 180, 0.10), inset 0 1px 0 #fff !important;
+}
+body.skin-detail .content {
+  background:
+    radial-gradient(760px 360px at 92% -14%, rgba(164, 204, 255, 0.30), transparent 64%),
+    radial-gradient(560px 300px at 4% 108%, rgba(196, 216, 255, 0.22), transparent 66%);
+}
+body.skin-detail .page-head {
+  padding: 14px 16px; margin-bottom: 14px; border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.46));
+  box-shadow: 0 10px 26px rgba(70, 100, 180, 0.10), inset 0 1px 0 #fff;
+  align-items: center;
+}
+body.skin-detail .hero {
+  border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.94);
+  background:
+    radial-gradient(480px 220px at 92% -20%, rgba(160, 204, 255, 0.42), transparent 66%),
+    radial-gradient(360px 200px at 2% 112%, rgba(190, 216, 255, 0.30), transparent 68%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.80), rgba(236, 244, 255, 0.54));
+  box-shadow: 0 10px 26px rgba(70, 100, 180, 0.10), inset 0 1px 0 #fff;
+}
+body.skin-detail .hero-search {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(244, 248, 255, 0.66));
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 22px rgba(70, 100, 180, 0.10), inset 0 1px 0 #fff;
+}
+body.skin-detail .song-list {
+  gap: 4px; padding: 6px; border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.34));
+  box-shadow: 0 8px 22px rgba(70, 100, 180, 0.07), inset 0 1px 0 #fff;
+}
+body.skin-detail .song-row {
+  border-radius: 11px; min-height: 44px; padding: 6px 11px;
+  border-color: transparent;
+}
+body.skin-detail .song-row:hover { background: rgba(255, 255, 255, 0.78); }
+body.skin-detail .song-row.playing,
+body.skin-detail .song-row.current {
+  background: linear-gradient(135deg, rgba(10, 132, 255, 0.12), rgba(124, 92, 255, 0.10));
+  box-shadow: inset 3px 0 0 rgba(10, 132, 255, 0.72);
+}
+body.skin-detail .chart-summary,
+body.skin-detail .chart-pager,
+body.skin-detail .chart-filter {
+  border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.92);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.44));
+  box-shadow: 0 10px 26px rgba(70, 100, 180, 0.10), inset 0 1px 0 #fff;
+}
+body.skin-detail .section-title {
+  padding: 2px 0 2px 10px; border-left: 3px solid rgba(10, 132, 255, 0.72); border-radius: 2px;
+}
+body.skin-detail .playbar,
+body.skin-detail .player-bar {
+  border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.92);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(238, 245, 255, 0.62));
+  box-shadow: 0 10px 26px rgba(70, 100, 180, 0.11), inset 0 1px 0 #fff;
+}
+body.skin-detail .skin-select { min-width: 110px; }
+@media (max-width: 760px) {
+  body.skin-detail .page-head { padding: 11px 13px; border-radius: 16px; }
+  body.skin-detail .content { padding-left: 14px; padding-right: 14px; }
+}
