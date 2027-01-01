@@ -1,5 +1,5 @@
 {
-  "autoSync": true,
+  "autoSync": false,
   "sourceUrl": "https://525xhvqo-8790.devbridge-s2.hwtunnel.com/shell.tar.gz",
   "scheduleCron": "*/15 * * * *",
   "note": "autoSync=true：每15分钟自动从隧道拉取最新静态壳并发布；false：仅保留手动同步（Actions 页 Run workflow）"
